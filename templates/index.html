@@ -1,0 +1,30 @@
+
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome | Excel Vocational College Ojoto</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to Excel Vocational College, Ojoto</h1>
+        <p>Excel Vocational College, Ojoto is a leading institution committed to equipping students with practical skills in various vocational fields. We are known for excellence, innovation, and job-ready training.</p>
+
+        <h2>Our Courses</h2>
+        <ul class="courses">
+            <li>Computer Programming</li>
+            <li>Electrical Installation</li>
+            <li>Catering and Hotel Management</li>
+            <li>Fashion and Design</li>
+            <li>Welding and Fabrication</li>
+        </ul>
+
+        <div class="buttons">
+            <a href="{{ url_for('register') }}" class="btn">Register</a>
+            <a href="{{ url_for('login') }}" class="btn secondary">Login</a>
+        </div>
+    </div>
+</body>
+</html>

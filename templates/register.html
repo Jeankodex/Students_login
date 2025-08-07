@@ -1,0 +1,59 @@
+
+<!-- templates/register.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration | Excel Vocational College</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="form-container">
+        <h2>Student Registration</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <label for="firstname">First Name</label>
+            <input type="text" id="firstname" name="firstname" placeholder="Firstname" required>
+
+            <label for="surname">Surname</label>
+            <input type="text" id="surname" name="surname" placeholder="Surname">
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Email" required>
+
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="Phone Number">
+
+            <label for="course">Course of Study</label>
+            <select id="course" name="course" required>
+                <option value="">-- Select Course --</option>
+                <option value="Computer Programming">Computer Programming</option>
+                <option value="Electrical Installation">Electrical Installation</option>
+                <option value="Catering and Hotel Management">Catering and Hotel Management</option>
+                <option value="Fashion and Design">Fashion and Design</option>
+                <option value="Welding and Fabrication">Welding and Fabrication</option>
+            </select>
+
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Username">
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Password" required>
+
+            <button type="submit" class="btn">Register</button>
+        </form>
+
+        <p class="link-text">
+            Already have an account? <a href="{{ url_for('login') }}">Login here</a>.
+        </p>
+    </div>
+</body>
+</html>

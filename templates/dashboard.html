@@ -1,0 +1,64 @@
+
+<!-- templates/dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | Excel Vocational College</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="dashboard">
+        <h1>Excel Vocational College, Ojoto</h1>
+        <h2>Welcome, {{ student.firstname }} {{ student.surname }}</h2>
+
+        <div class="student-details">
+            <h3>Your Details</h3>
+            <p><strong>Email:</strong> {{ student.email }}</p>
+            <p><strong>Phone:</strong> {{ student.phone }}</p>
+            <p><strong>Course:</strong> {{ student.course }}</p>
+            <p><strong>Username:</strong> {{ student.username }}</p>
+        </div>
+
+        <div class="dashboard-section">
+            <h3>{{ student.course }} Modules</h3>
+            <ul>
+                <li>Introduction to {{ student.course }}</li>
+                <li>Intermediate Concepts</li>
+                <li>Practical Sessions</li>
+                <li>Assessment & Certification</li>
+            </ul>
+        </div>
+
+        <div class="dashboard-section">
+            <h3>Progress Tracker</h3>
+            <ul>
+                <li>Week 1: ✅ Completed</li>
+                <li>Week 2: ✅ Completed</li>
+                <li>Week 3: ⏳ In Progress</li>
+                <li>Week 4: ⬜ Upcoming</li>
+            </ul>
+        </div>
+
+        <div class="dashboard-section">
+            <h3>Explore Other Courses</h3>
+            <ul>
+                <li>Fashion and Design</li>
+                <li>Welding and Fabrication</li>
+                <li>Catering and Hotel Management</li>
+                <li>Electrical Installation</li>
+            </ul>
+        </div>
+
+        <div class="dashboard-section">
+            <h3>Need Help?</h3>
+            <p>📞 Help Line: <strong>0803-123-4567</strong></p>
+            <p>📧 Email: <strong>support@excelvoc.edu.ng</strong></p>
+        </div>
+
+        <div class="dashboard-actions">
+            <a href="{{ url_for('logout') }}" class="btn danger">Logout</a>
+        </div>
+    </div>
+</body>
+</html>
